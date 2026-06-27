@@ -135,3 +135,44 @@ END;
 $$;
 
 
+
+CREATE OR REPLACE TRIGGER trg_update_order_total
+AFTER INSERT OR UPDATE OR DELETE
+ON order_items
+FOR EACH ROW
+EXECUTE FUNCTION update_order_total();
+
+
+
+
+CREATE OR REPLACE TRIGGER trg_order_log
+AFTER INSERT
+ON orders
+FOR EACH ROW
+EXECUTE FUNCTION log_order_creation();
+
+
+
+
+SELECT * FROM customers;
+
+INSERT INTO products (product_name, price, stock_quantity)
+VALUES
+('Ноутбук', 30000, 5),
+('Мишка', 800, 20),
+('Клавіатура', 1500, 10);
+
+SELECT * FROM products;
+
+CALL create_order(1);
+SELECT * FROM orders;
+
+CALL add_product_to_order(1, 1, 1);
+CALL add_product_to_order(1, 2, 2);
+
+SELECT * FROM order_items;
+SELECT * FROM orders;
+SELECT * FROM products;
+SELECT * FROM order_log;
+
+
